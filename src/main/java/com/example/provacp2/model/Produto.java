@@ -2,6 +2,7 @@ package com.example.provacp2.model;
 
 import jakarta.persistence.*;
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
@@ -11,25 +12,28 @@ public class Produto {
 
     @Id
     @Column(name = "sku", nullable = false, updatable = false)
-    private String sku;
+    public String sku;
 
     @Column(name = "nome", nullable = false)
-    private String nome;
+    public String nome;
 
     @Column(name = "categoria", nullable = false)
-    private String categoria;
+    public String categoria;
 
     @Column(name = "preco_unitario", nullable = false)
-    private BigDecimal precoUnitario;
+    public BigDecimal precoUnitario;
 
     @Column(name = "quantidade_minima_estoque", nullable = false)
-    private int quantidadeMinimaEstoque;
+    public int quantidadeMinimaEstoque;
 
     @Column(name = "data_criacao", nullable = false, updatable = false)
-    private LocalDateTime dataCriacao;
+    public LocalDate dataCriacao;
+
+    @Column(name = "data_validade", nullable = false, updatable = false)
+    public LocalDate dataValidade;
 
     @Column(name = "estoque_atual", nullable = false)
-    private int estoqueAtual;
+    public int estoqueAtual;
 
 
     public Produto(String sku,
@@ -37,7 +41,7 @@ public class Produto {
                    String categoria,
                    BigDecimal precoUnitario,
                    int quantidadeMinimaEstoque,
-                   LocalDateTime dataCriacao,
+                   LocalDate dataCriacao,
                    int estoqueInicial) {
         Objects.requireNonNull(sku, "SKU não pode ser nulo");
         Objects.requireNonNull(nome, "Nome não pode ser nulo");
@@ -58,14 +62,10 @@ public class Produto {
         this.categoria = categoria;
         this.precoUnitario = precoUnitario;
         this.quantidadeMinimaEstoque = quantidadeMinimaEstoque;
-        this.dataCriacao = dataCriacao != null ? dataCriacao : LocalDateTime.now();
+        this.dataCriacao = dataCriacao != null ? dataCriacao : LocalDate.now();
         this.estoqueAtual = estoqueInicial;
     }
 
-
-    public String getCategoria(){
-        return this.categoria;
-    }
 
     public void entradaEstoque(int quantidade) {
         if (quantidade <= 0) {

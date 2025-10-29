@@ -53,7 +53,7 @@ public class MovimentacaoEstoque {
         if (quantidade <= 0) {
             throw new IllegalArgumentException("Quantidade da movimentação deve ser positiva");
         }
-        if (produto.getCategoria() == "PERECIVEL") {
+        if (produto.categoria == "PERECIVEL") {
             if (lote == null || lote.isBlank()) {
                 throw new IllegalArgumentException("Produto perecível deve ter lote");
             }
